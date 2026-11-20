@@ -17,7 +17,7 @@ import AppTheme from './shared-theme/AppTheme';
 import ColorModeSelect from './shared-theme/ColorModeSelect';
 import { GoogleIcon, FacebookIcon, SitemarkIcon } from './components/CustomIcons';
 import { Link as RouterLink } from 'react-router-dom';
-
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://13.126.130.97:5000';
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
@@ -81,7 +81,7 @@ export default function SignUp() {
     const password = data.get('password');
 
     try {
-      const response = await fetch('http://13.126.130.97:5000/api/auth/signup', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fullName, email, password }),
