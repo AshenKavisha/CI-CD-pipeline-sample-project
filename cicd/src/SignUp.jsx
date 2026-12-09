@@ -17,7 +17,7 @@ import AppTheme from './shared-theme/AppTheme';
 import ColorModeSelect from './shared-theme/ColorModeSelect';
 import { GoogleIcon, FacebookIcon, SitemarkIcon } from './components/CustomIcons';
 import { Link as RouterLink } from 'react-router-dom';
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://13.126.130.97:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',

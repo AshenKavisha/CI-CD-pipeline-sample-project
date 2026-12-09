@@ -1,10 +1,12 @@
-﻿# Dependencies
+﻿
+# Dependencies
 node_modules/
 */node_modules/
 
 # Environment secrets - NEVER commit these
 .env
-*/.env
+.env.*
+!.env.example
 
 # Build outputs
 dist/
@@ -22,3 +24,9 @@ dist-ssr/
 logs
 *.log
 npm-debug.log*
+
+# Docker image archives
+cicd-images.tar
+
+# SonarQube generated files
+.scannerwork/

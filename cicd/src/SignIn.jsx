@@ -62,7 +62,7 @@ const SignInContainer = styled(Stack)(({ theme }) => ({
 }));
 
 // Base URL for your backend API — update if your server IP/domain changes
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://13.126.130.97:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
 
 export default function SignIn() {
   const navigate = useNavigate();

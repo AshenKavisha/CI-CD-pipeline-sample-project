@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+dist-ssr
+
+# Environment files
+.env
+.env.*
+
+# Git files
+.git
+.gitignore
+
+# Logs
+*.log
+
+# Editor files
+.vscode
+.idea
+
+# Documentation and CI configuration
+README.md
+Jenkinsfile
