@@ -1,3 +1,4 @@
+
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -15,9 +16,16 @@ import MuiCard from '@mui/material/Card';
 import { styled } from '@mui/material/styles';
 import AppTheme from './shared-theme/AppTheme';
 import ColorModeSelect from './shared-theme/ColorModeSelect';
-import { GoogleIcon, FacebookIcon, SitemarkIcon } from './components/CustomIcons';
-import { Link as RouterLink } from 'react-router-dom';
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
+import {
+  GoogleIcon,
+  FacebookIcon,
+  SitemarkIcon,
+} from './components/CustomIcons';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
+
+// API base URL includes the /api prefix
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
@@ -61,48 +69,16 @@ const SignUpContainer = styled(Stack)(({ theme }) => ({
 }));
 
 export default function SignUp() {
+  const navigate = useNavigate();
+
   const [fullNameError, setFullNameError] = React.useState(false);
   const [fullNameErrorMessage, setFullNameErrorMessage] = React.useState('');
   const [emailError, setEmailError] = React.useState(false);
   const [emailErrorMessage, setEmailErrorMessage] = React.useState('');
   const [passwordError, setPasswordError] = React.useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = React.useState('');
-
-  const handleSubmit = async (event) => {
-    event.preventDefault(); // always prevent default browser submission
-
-    if (!validateInputs()) {
-      return;
-    }
-
-    const data = new FormData(event.currentTarget);
-    const fullName = data.get('fullName');
-    const email = data.get('email');
-    const password = data.get('password');
-
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/signup`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fullName, email, password }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        alert(result.error || 'Signup failed. Please try again.');
-        return;
-      }
-
-      alert('Account created successfully!');
-      // e.g. redirect to sign in page:
-      // window.location.href = '/signin';
-
-    } catch (err) {
-      console.error('Signup error:', err);
-      alert('Something went wrong. Please try again.');
-    }
-};
+  const [submitError, setSubmitError] = React.useState('');
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const validateInputs = () => {
     const fullName = document.getElementById('fullName');
@@ -131,7 +107,9 @@ export default function SignUp() {
 
     if (!password.value || password.value.length < 6) {
       setPasswordError(true);
-      setPasswordErrorMessage('Password must be at least 6 characters long.');
+      setPasswordErrorMessage(
+        'Password must be at least 6 characters long.'
+      );
       isValid = false;
     } else {
       setPasswordError(false);
@@ -141,20 +119,82 @@ export default function SignUp() {
     return isValid;
   };
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (isSubmitting || !validateInputs()) {
+      return;
+    }
+
+    const data = new FormData(event.currentTarget);
+    const fullName = data.get('fullName').trim();
+    const email = data.get('email').trim();
+    const password = data.get('password');
+
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ fullName, email, password }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        setSubmitError(
+          result.error || 'Signup failed. Please try again.'
+        );
+        return;
+      }
+
+      alert('Account created successfully!');
+
+      // Redirect to the sign-in page
+      navigate('/signin');
+
+    } catch (err) {
+      console.error('Signup error:', err);
+      setSubmitError('Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <AppTheme>
       <CssBaseline enableColorScheme />
-      <SignUpContainer direction="column" sx={{ justifyContent: 'space-between' }}>
-        <ColorModeSelect sx={{ position: 'fixed', top: '1rem', right: '1rem' }} />
+
+      <SignUpContainer
+        direction="column"
+        sx={{ justifyContent: 'space-between' }}
+      >
+        <ColorModeSelect
+          sx={{
+            position: 'fixed',
+            top: '1rem',
+            right: '1rem',
+          }}
+        />
+
         <Card variant="outlined">
           <SitemarkIcon />
+
           <Typography
             component="h1"
             variant="h4"
-            sx={{ width: '100%', fontSize: 'clamp(2rem, 10vw, 2.15rem)' }}
+            sx={{
+              width: '100%',
+              fontSize: 'clamp(2rem, 10vw, 2.15rem)',
+            }}
           >
             Sign up
           </Typography>
+
           <Box
             component="form"
             onSubmit={handleSubmit}
@@ -168,6 +208,7 @@ export default function SignUp() {
           >
             <FormControl>
               <FormLabel htmlFor="fullName">Full name</FormLabel>
+
               <TextField
                 error={fullNameError}
                 helperText={fullNameErrorMessage}
@@ -183,8 +224,10 @@ export default function SignUp() {
                 color={fullNameError ? 'error' : 'primary'}
               />
             </FormControl>
+
             <FormControl>
               <FormLabel htmlFor="email">Email</FormLabel>
+
               <TextField
                 error={emailError}
                 helperText={emailErrorMessage}
@@ -199,8 +242,10 @@ export default function SignUp() {
                 color={emailError ? 'error' : 'primary'}
               />
             </FormControl>
+
             <FormControl>
               <FormLabel htmlFor="password">Password</FormLabel>
+
               <TextField
                 error={passwordError}
                 helperText={passwordErrorMessage}
@@ -215,16 +260,42 @@ export default function SignUp() {
                 color={passwordError ? 'error' : 'primary'}
               />
             </FormControl>
+
             <FormControlLabel
-              control={<Checkbox value="updates" color="primary" />}
+              control={
+                <Checkbox value="updates" color="primary" />
+              }
               label="I want to receive updates via email."
             />
-            <Button type="submit" fullWidth variant="contained">
-              Sign up
+
+            {submitError && (
+              <Typography
+                color="error"
+                sx={{ textAlign: 'center' }}
+              >
+                {submitError}
+              </Typography>
+            )}
+
+            <Button
+              type="submit"
+              fullWidth
+              variant="contained"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Creating account...' : 'Sign up'}
             </Button>
           </Box>
+
           <Divider>or</Divider>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+            }}
+          >
             <Button
               fullWidth
               variant="outlined"
@@ -233,6 +304,7 @@ export default function SignUp() {
             >
               Sign up with Google
             </Button>
+
             <Button
               fullWidth
               variant="outlined"
@@ -241,11 +313,17 @@ export default function SignUp() {
             >
               Sign up with Facebook
             </Button>
+
             <Typography sx={{ textAlign: 'center' }}>
               Already have an account?{' '}
-              <Link component={RouterLink} to="/signin" variant="body2" sx={{ alignSelf: 'center' }}>
-  Sign in
-</Link>
+              <Link
+                component={RouterLink}
+                to="/signin"
+                variant="body2"
+                sx={{ alignSelf: 'center' }}
+              >
+                Sign in
+              </Link>
             </Typography>
           </Box>
         </Card>

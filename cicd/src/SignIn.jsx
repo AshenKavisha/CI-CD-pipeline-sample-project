@@ -1,3 +1,4 @@
+
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -16,7 +17,11 @@ import { styled } from '@mui/material/styles';
 import ForgotPassword from './components/ForgotPassword';
 import AppTheme from './shared-theme/AppTheme';
 import ColorModeSelect from './shared-theme/ColorModeSelect';
-import { GoogleIcon, FacebookIcon, SitemarkIcon } from './components/CustomIcons';
+import {
+  GoogleIcon,
+  FacebookIcon,
+  SitemarkIcon,
+} from './components/CustomIcons';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
 const Card = styled(MuiCard)(({ theme }) => ({
@@ -61,11 +66,12 @@ const SignInContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-// Base URL for your backend API — update if your server IP/domain changes
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
+// API base URL includes the /api prefix
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 export default function SignIn() {
   const navigate = useNavigate();
+
   const [emailError, setEmailError] = React.useState(false);
   const [emailErrorMessage, setEmailErrorMessage] = React.useState('');
   const [passwordError, setPasswordError] = React.useState(false);
@@ -99,7 +105,9 @@ export default function SignIn() {
 
     if (!password.value || password.value.length < 6) {
       setPasswordError(true);
-      setPasswordErrorMessage('Password must be at least 6 characters long.');
+      setPasswordErrorMessage(
+        'Password must be at least 6 characters long.'
+      );
       isValid = false;
     } else {
       setPasswordError(false);
@@ -110,7 +118,7 @@ export default function SignIn() {
   };
 
   const handleSubmit = async (event) => {
-    event.preventDefault(); // always stop the browser's default form submission
+    event.preventDefault();
 
     if (!validateInputs()) {
       return;
@@ -124,27 +132,29 @@ export default function SignIn() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({ email, password }),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        setSubmitError(result.error || 'Login failed. Please try again.');
-        setIsSubmitting(false);
+        setSubmitError(
+          result.error || 'Login failed. Please try again.'
+        );
         return;
       }
 
-      // Save the token so future requests can authenticate
+      // Save authentication details
       localStorage.setItem('token', result.token);
       localStorage.setItem('user', JSON.stringify(result.user));
 
-      // Redirect wherever makes sense after login, e.g. a dashboard/home page
+      // Redirect after successful login
       navigate('/');
-
     } catch (err) {
       console.error('Login error:', err);
       setSubmitError('Something went wrong. Please try again.');
@@ -156,17 +166,33 @@ export default function SignIn() {
   return (
     <AppTheme>
       <CssBaseline enableColorScheme />
-      <SignInContainer direction="column" sx={{ justifyContent: 'space-between' }}>
-        <ColorModeSelect sx={{ position: 'fixed', top: '1rem', right: '1rem' }} />
+
+      <SignInContainer
+        direction="column"
+        sx={{ justifyContent: 'space-between' }}
+      >
+        <ColorModeSelect
+          sx={{
+            position: 'fixed',
+            top: '1rem',
+            right: '1rem',
+          }}
+        />
+
         <Card variant="outlined">
           <SitemarkIcon />
+
           <Typography
             component="h1"
             variant="h4"
-            sx={{ width: '100%', fontSize: 'clamp(2rem, 10vw, 2.15rem)' }}
+            sx={{
+              width: '100%',
+              fontSize: 'clamp(2rem, 10vw, 2.15rem)',
+            }}
           >
-            Sign in
+            Welcome Back
           </Typography>
+
           <Box
             component="form"
             onSubmit={handleSubmit}
@@ -180,6 +206,7 @@ export default function SignIn() {
           >
             <FormControl>
               <FormLabel htmlFor="email">Email</FormLabel>
+
               <TextField
                 error={emailError}
                 helperText={emailErrorMessage}
@@ -195,8 +222,10 @@ export default function SignIn() {
                 color={emailError ? 'error' : 'primary'}
               />
             </FormControl>
+
             <FormControl>
               <FormLabel htmlFor="password">Password</FormLabel>
+
               <TextField
                 error={passwordError}
                 helperText={passwordErrorMessage}
@@ -211,19 +240,37 @@ export default function SignIn() {
                 color={passwordError ? 'error' : 'primary'}
               />
             </FormControl>
+
             <FormControlLabel
-              control={<Checkbox value="remember" color="primary" />}
+              control={
+                <Checkbox value="remember" color="primary" />
+              }
               label="Remember me"
             />
-            <ForgotPassword open={open} handleClose={handleClose} />
+
+            <ForgotPassword
+              open={open}
+              handleClose={handleClose}
+            />
+
             {submitError && (
-              <Typography color="error" sx={{ textAlign: 'center' }}>
+              <Typography
+                color="error"
+                sx={{ textAlign: 'center' }}
+              >
                 {submitError}
               </Typography>
             )}
-            <Button type="submit" fullWidth variant="contained" disabled={isSubmitting}>
+
+            <Button
+              type="submit"
+              fullWidth
+              variant="contained"
+              disabled={isSubmitting}
+            >
               {isSubmitting ? 'Signing in...' : 'Sign in'}
             </Button>
+
             <Link
               component="button"
               type="button"
@@ -234,8 +281,16 @@ export default function SignIn() {
               Forgot your password?
             </Link>
           </Box>
+
           <Divider>or</Divider>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+            }}
+          >
             <Button
               fullWidth
               variant="outlined"
@@ -244,6 +299,7 @@ export default function SignIn() {
             >
               Sign in with Google
             </Button>
+
             <Button
               fullWidth
               variant="outlined"
@@ -252,9 +308,15 @@ export default function SignIn() {
             >
               Sign in with Facebook
             </Button>
+
             <Typography sx={{ textAlign: 'center' }}>
               Don&apos;t have an account?{' '}
-              <Link component={RouterLink} to="/signup" variant="body2" sx={{ alignSelf: 'center' }}>
+              <Link
+                component={RouterLink}
+                to="/signup"
+                variant="body2"
+                sx={{ alignSelf: 'center' }}
+              >
                 Sign up
               </Link>
             </Typography>
