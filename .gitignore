@@ -30,3 +30,5 @@ cicd-images.tar
 
 # SonarQube generated files
 .scannerwork/
+
+coverage/

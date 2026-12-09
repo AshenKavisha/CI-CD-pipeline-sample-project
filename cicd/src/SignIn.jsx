@@ -11,62 +11,13 @@ import FormControl from '@mui/material/FormControl';
 import Link from '@mui/material/Link';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
-import MuiCard from '@mui/material/Card';
-import { styled } from '@mui/material/styles';
 import ForgotPassword from './components/ForgotPassword';
 import AppTheme from './shared-theme/AppTheme';
 import ColorModeSelect from './shared-theme/ColorModeSelect';
-import {
-  GoogleIcon,
-  FacebookIcon,
-  SitemarkIcon,
-} from './components/CustomIcons';
+import { GoogleIcon, FacebookIcon, SitemarkIcon } from './components/CustomIcons';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Card, AuthContainer as SignInContainer } from './components/AuthStyles';
 
-const Card = styled(MuiCard)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  alignSelf: 'center',
-  width: '100%',
-  padding: theme.spacing(4),
-  gap: theme.spacing(2),
-  margin: 'auto',
-  [theme.breakpoints.up('sm')]: {
-    maxWidth: '450px',
-  },
-  boxShadow:
-    'hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px',
-  ...theme.applyStyles('dark', {
-    boxShadow:
-      'hsla(220, 30%, 5%, 0.5) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.08) 0px 15px 35px -5px',
-  }),
-}));
-
-const SignInContainer = styled(Stack)(({ theme }) => ({
-  height: '100dvh',
-  minHeight: '100%',
-  padding: theme.spacing(2),
-  [theme.breakpoints.up('sm')]: {
-    padding: theme.spacing(4),
-  },
-  '&::before': {
-    content: '""',
-    display: 'block',
-    position: 'absolute',
-    zIndex: -1,
-    inset: 0,
-    backgroundImage:
-      'radial-gradient(ellipse at 50% 50%, hsl(210, 100%, 97%), hsl(0, 0%, 100%))',
-    backgroundRepeat: 'no-repeat',
-    ...theme.applyStyles('dark', {
-      backgroundImage:
-        'radial-gradient(at 50% 50%, hsla(210, 100%, 16%, 0.5), hsl(220, 30%, 5%))',
-    }),
-  },
-}));
-
-// API base URL includes the /api prefix
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 export default function SignIn() {
@@ -105,9 +56,7 @@ export default function SignIn() {
 
     if (!password.value || password.value.length < 6) {
       setPasswordError(true);
-      setPasswordErrorMessage(
-        'Password must be at least 6 characters long.'
-      );
+      setPasswordErrorMessage('Password must be at least 6 characters long.');
       isValid = false;
     } else {
       setPasswordError(false);
@@ -143,18 +92,15 @@ export default function SignIn() {
       const result = await response.json();
 
       if (!response.ok) {
-        setSubmitError(
-          result.error || 'Login failed. Please try again.'
-        );
+        setSubmitError(result.error || 'Login failed. Please try again.');
         return;
       }
 
-      // Save authentication details
       localStorage.setItem('token', result.token);
       localStorage.setItem('user', JSON.stringify(result.user));
 
-      // Redirect after successful login
-      navigate('/');
+      await navigate('/');
+
     } catch (err) {
       console.error('Login error:', err);
       setSubmitError('Something went wrong. Please try again.');
@@ -167,16 +113,9 @@ export default function SignIn() {
     <AppTheme>
       <CssBaseline enableColorScheme />
 
-      <SignInContainer
-        direction="column"
-        sx={{ justifyContent: 'space-between' }}
-      >
+      <SignInContainer direction="column" sx={{ justifyContent: 'space-between' }}>
         <ColorModeSelect
-          sx={{
-            position: 'fixed',
-            top: '1rem',
-            right: '1rem',
-          }}
+          sx={{ position: 'fixed', top: '1rem', right: '1rem' }}
         />
 
         <Card variant="outlined">
@@ -185,10 +124,7 @@ export default function SignIn() {
           <Typography
             component="h1"
             variant="h4"
-            sx={{
-              width: '100%',
-              fontSize: 'clamp(2rem, 10vw, 2.15rem)',
-            }}
+            sx={{ width: '100%', fontSize: 'clamp(2rem, 10vw, 2.15rem)' }}
           >
             Welcome Back
           </Typography>
@@ -242,22 +178,14 @@ export default function SignIn() {
             </FormControl>
 
             <FormControlLabel
-              control={
-                <Checkbox value="remember" color="primary" />
-              }
+              control={<Checkbox value="remember" color="primary" />}
               label="Remember me"
             />
 
-            <ForgotPassword
-              open={open}
-              handleClose={handleClose}
-            />
+            <ForgotPassword open={open} handleClose={handleClose} />
 
             {submitError && (
-              <Typography
-                color="error"
-                sx={{ textAlign: 'center' }}
-              >
+              <Typography color="error" sx={{ textAlign: 'center' }}>
                 {submitError}
               </Typography>
             )}
@@ -284,13 +212,7 @@ export default function SignIn() {
 
           <Divider>or</Divider>
 
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 2,
-            }}
-          >
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Button
               fullWidth
               variant="outlined"
@@ -311,6 +233,7 @@ export default function SignIn() {
 
             <Typography sx={{ textAlign: 'center' }}>
               Don&apos;t have an account?{' '}
+
               <Link
                 component={RouterLink}
                 to="/signup"

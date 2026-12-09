@@ -71,6 +71,14 @@ pipeline {
             }
         }
 
+        stage('Automated Tests') {
+    steps {
+        dir('cicd') {
+            sh 'npm run test:coverage'
+        }
+    }
+}
+
         stage('SonarQube Analysis') {
             steps {
                 script {
