@@ -99,8 +99,8 @@ export default function SignIn() {
       localStorage.setItem('token', result.token);
       localStorage.setItem('user', JSON.stringify(result.user));
 
-      alert('Login successful!');
-      await navigate('/');
+      
+      await navigate('/dashboard', { replace: true });
 
     } catch (err) {
       console.error('Login error:', err);

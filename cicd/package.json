@@ -14,9 +14,11 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@monaco-editor/react": "^4.7.0",
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
     "@mui/x-charts": "^9.8.0",
+    "grapesjs": "^0.23.9",
     "prop-types": "^15.8.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
@@ -38,5 +40,8 @@
     "jsdom": "^29.1.1",
     "vite": "^8.1.1",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "dompurify": "3.5.1"
   }
 }

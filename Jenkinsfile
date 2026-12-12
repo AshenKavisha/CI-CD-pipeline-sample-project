@@ -208,7 +208,7 @@ pipeline {
                                     --retry-delay 3 \
                                     --retry-all-errors \
                                     --max-time 10 \
-                                    http://localhost/api/health
+                                    https://pipelinelab.duckdns.org/api/health
                             '
                     '''
                 }
@@ -219,7 +219,7 @@ pipeline {
     post {
         success {
             echo 'CI/CD Pipeline completed successfully!'
-            echo "Application: http://${ORACLE_HOST}"
+            echo "Application: https://pipelinelab.duckdns.org"
             echo "Deployed version: ${IMAGE_TAG}"
         }
 
