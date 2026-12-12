@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import {
   Alert,
@@ -155,7 +155,7 @@ export default function Dashboard() {
       }
     }
 
-    loadWorkspace();
+    void loadWorkspace();
 
     return () => controller.abort();
   }, [user]);

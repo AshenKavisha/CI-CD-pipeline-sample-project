@@ -38,7 +38,7 @@ const sleep = ms =>
 
 async function request(path, body) {
     const response = await fetch(
-        `${API_URL.replace(/\/+$/, '')}${path}`,
+        `${API_URL.replace(/(?<!\/)\/+$/, '')}${path}`,
         {
             method: 'POST',
             headers: {

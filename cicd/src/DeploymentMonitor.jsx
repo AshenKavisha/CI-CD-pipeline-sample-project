@@ -49,7 +49,7 @@ export default function DeploymentMonitor({ visible, showPipeline, showHistory, 
         }
       }
     }
-    poll();
+    void poll();
     return () => { controller.abort(); clearTimeout(timer); };
     // Authentication callback is stable in behavior; avoid restarting on parent renders.
     // eslint-disable-next-line react-hooks/exhaustive-deps

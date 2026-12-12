@@ -27,7 +27,7 @@ async function jenkinsRequest(path, options = {}) {
   ).toString('base64');
 
   const response = await fetch(
-    `${config.url.replace(/\/+$/, '')}${path}`,
+    `${config.url.replace(/(?<!\/)\/+$/, '')}${path}`,
     {
       ...options,
       headers: {
